@@ -2,6 +2,7 @@
 \ProvidesPackage{notestyle}
 
 \@ifclassloaded{jlreq}{%
+  \RequirePackage[T1]{fontenc}%
   \RequirePackage[haranoaji]{pxchfon}%
 }{}
 
@@ -53,18 +54,16 @@
     bottom=0.6mm,
     shadow={0.55mm}{-0.55mm}{0mm}{notestyleInk}
   },
-  notestyle-theorem-bar/.style={
-    enhanced,
-    blanker,
-    breakable,
-    colupper=notestyleInk,
-    borderline west={2.0pt}{0pt}{notestyleDeepJade},
-    left=3mm,
-    right=0pt,
-    top=0.8mm,
-    bottom=0.8mm,
-    before skip=0.65\baselineskip,
-    after skip=0.65\baselineskip
+  notestyle-proof-chip/.style={
+    notestyle-card,
+    on line,
+    boxrule=0.55pt,
+    boxsep=0pt,
+    left=1.6mm,
+    right=1.6mm,
+    top=0.5mm,
+    bottom=0.5mm,
+    shadow={0.55mm}{-0.55mm}{0mm}{notestyleDeepJade}
   },
   notestyle-label-underline/.style={
     enhanced,
@@ -93,6 +92,20 @@
     right=1.6mm,
     top=1.2mm,
     bottom=1.2mm
+  },
+  notestyle-abstract/.style={
+    enhanced,
+    blanker,
+    breakable,
+    colupper=notestyleInk,
+    borderline north={0.65pt}{0pt}{notestyleDeepJade},
+    borderline south={0.65pt}{0pt}{notestyleDeepJade},
+    left=1mm,
+    right=1mm,
+    top=2.2mm,
+    bottom=2.2mm,
+    before skip=0pt,
+    after skip=1.4em
   }
 }
 
@@ -112,7 +125,27 @@
   title={#1}
 }
 
-% Style theorem environments in 3 tiers matching headings (chip / left bar / underline).
+% Abstract block framed by top and bottom Deep Jade rules (no shadow).
+\if@twocolumn\else
+  \if@titlepage\else
+    \@ifundefined{abstract}{}{%
+      \renewenvironment{abstract}[1][\abstractname]{%
+        \begin{tcolorbox}[
+          notestyle-abstract,
+          before upper={%
+            {\small\sffamily\gtfamily\bfseries\color{notestyleInk}#1}\par
+            \vspace{0.35em}%
+            \small
+          }
+        ]%
+      }{%
+        \end{tcolorbox}%
+      }%
+    }%
+  \fi
+\fi
+
+% Style theorem environments in 3 tiers (chip / underline / plain).
 \newcommand{\notestyle@theoremchip}[3]{%
   \tcbox[notestyle-chip]{\thmname{#1}\thmnumber{~#2}}%
   \thmnote{\enspace(#3)}%
@@ -128,17 +161,17 @@
 \newtheoremstyle{notestyle-plain}
   {}{}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
   {\notestyle@theoremchip{#1}{#2}{#3}}
-\newtheoremstyle{notestyle-bar}
-  {0pt}{0pt}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
-  {\thmname{#1}\thmnumber{~#2}\thmnote{\enspace(#3)}}
 \newtheoremstyle{notestyle-underline}
-  {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
+  {}{}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
   {\notestyle@theoremunderline{#1}{#2}{#3}}
+\newtheoremstyle{notestyle-note}
+  {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\enspace(#3)}}
 
 \theoremstyle{notestyle-definition}
 \newtheorem{definition}{定義}[section]
 
-\theoremstyle{notestyle-underline}
+\theoremstyle{notestyle-note}
 \newtheorem{example}[definition]{例}
 \newtheorem{remark}[definition]{注意}
 
@@ -146,13 +179,11 @@
 \newtheorem{theorem}[definition]{定理}
 \newtheorem{proposition}[definition]{命題}
 
-\theoremstyle{notestyle-bar}
+\theoremstyle{notestyle-underline}
 \newtheorem{lemma}[definition]{補題}
 \newtheorem{corollary}[definition]{系}
-\tcolorboxenvironment{lemma}{notestyle-theorem-bar}
-\tcolorboxenvironment{corollary}{notestyle-theorem-bar}
 
-% Style proof heading in Ink and QED symbol as a tiny Ink-framed Gold seal.
+% Style proof heading as a chip with Deep Jade shadow and QED as a tiny Gold seal.
 \renewcommand{\proofname}{証明}
 \renewcommand{\qedsymbol}{%
   \begingroup
@@ -166,8 +197,7 @@
   \normalfont \topsep6\p@\@plus6\p@\relax
   \trivlist
   \item[\hskip\labelsep
-        \sffamily\gtfamily\bfseries\color{notestyleInk}%
-    #1\hspace{.65em}]\ignorespaces
+    {\tcbox[notestyle-proof-chip]{\sffamily\gtfamily\bfseries#1}}\hspace{.65em}]\ignorespaces
 }{%
   \popQED\endtrivlist\@endpefalse
 }
@@ -242,23 +272,23 @@
       after_label_space=.8\zw,
       second_heading_text_indent=0pt,
       subtitle_indent=0pt,
-      before_space=.8\baselineskip,
-      after_space=.55\baselineskip,
+      before_space=1.35\baselineskip,
+      after_space=.75\baselineskip,
       format={\notestyle@sectionband{#1#2#3}}%
     }%
     \ModifyHeading{subsection}{%
-      font={\normalsize\sffamily\gtfamily\bfseries},
-      before_space=.65\baselineskip,
-      after_space=.42\baselineskip,
+      font={\fontsize{11.5pt}{17pt}\selectfont\sffamily\gtfamily\bfseries},
+      before_space=1.05\baselineskip,
+      after_space=.55\baselineskip,
       after_label_space=.6\zw,
       second_heading_text_indent=0pt,
       subtitle_indent=0pt,
       format={\notestyle@subsectionbar{#1#2#3}}%
     }%
     \ModifyHeading{subsubsection}{%
-      font={\small\sffamily\gtfamily\bfseries},
-      before_space=.5\baselineskip,
-      after_space=.38\baselineskip,
+      font={\normalsize\sffamily\gtfamily\bfseries},
+      before_space=.85\baselineskip,
+      after_space=.45\baselineskip,
       after_label_space=.6\zw,
       second_heading_text_indent=0pt,
       subtitle_indent=0pt,
@@ -272,8 +302,38 @@
         }%
       \fi
     \fi
+    \jlreqsetup{
+      caption_font={\small\color{notestyleInk}},
+      caption_label_font={\sffamily\gtfamily\bfseries},
+      caption_label_format={\tcbox[notestyle-proof-chip]{#1}},
+      caption_after_label_space=.65em,
+      caption_align=left
+    }%
   \fi
 }{}
+
+% Frame figure and table floats with top and bottom Deep Jade rules.
+\newcommand{\notestyle@floatrule}{%
+  \par\nointerlineskip\vbox{\color{notestyleDeepJade}\hrule height 0.65pt width \linewidth}%
+}
+\let\notestyle@origfigure\figure
+\let\notestyle@origendfigure\endfigure
+\renewenvironment{figure}[1][tbp]{%
+  \notestyle@origfigure[#1]%
+  \notestyle@floatrule\vspace{3mm}%
+}{%
+  \par\vspace{3mm}\notestyle@floatrule
+  \notestyle@origendfigure
+}
+\let\notestyle@origtable\table
+\let\notestyle@origendtable\endtable
+\renewenvironment{table}[1][tbp]{%
+  \notestyle@origtable[#1]%
+  \notestyle@floatrule\vspace{3mm}%
+}{%
+  \par\vspace{3mm}\notestyle@floatrule
+  \notestyle@origendtable
+}
 
 % Retain the styled title and section commands for notes still using jsarticle.
 \@ifclassloaded{jsarticle}{%

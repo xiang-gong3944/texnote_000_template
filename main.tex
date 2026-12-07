@@ -14,7 +14,7 @@
   urlcolor=notestyleCobalt
 }
 
-\title{Note Title}
+\title{研究ノートテンプレート}
 \author{Author Name}
 \date{\today}
 
@@ -25,15 +25,78 @@
 \begin{document}
 
 \maketitle
+
+\begin{abstract}
+この文書は \texttt{notestyle.sty} で用意している見出し階層（\texttt{\textbackslash section}〜\texttt{\textbackslash subsubsection}）、定理系環境、証明環境、および \texttt{notebox} の組版サンプルである。
+新しいノートを作成するときは、タイトル・著者・概要と本文を書き換えて使用する。
+\end{abstract}
+
 \tableofcontents
 
-\section{Introduction}
+\section{導入と記法}
 
-ここに本文を書く。
+本テンプレートでは、見出しを「帯 → 左縦線 → 下線」、定理系環境を「チップ → 下線 → 装飾なし」の 3 段階で整理している。
+ここでは有限次元複素ヒルベルト空間 $\calH \cong \mathbb{C}^2$ を例に、各環境の見え方を示す（量子情報の標準的な記法については文献~\cite{nielsen2010,shimizu2004} などを参照）。
 
-\section{Main Topic}
+\subsection{状態ベクトルと基本環境}
 
-ここに本文を書く。
+\begin{definition}[純粋状態]\label{def:state}
+複素ヒルベルト空間 $\calH = \mathbb{C}^2$ の単位ベクトルを $1$ 量子ビットの純粋状態という。
+標準基底 $\ket{0}, \ket{1}$ に対して
+\begin{equation}\label{eq:qubit}
+  \ket{\psi} = \alpha \ket{0} + \beta \ket{1}, \qquad |\alpha|^2 + |\beta|^2 = 1
+\end{equation}
+と表せる。
+\end{definition}
+
+\begin{example}[重ね合わせ状態]
+標準基底の等重み重ね合わせ $\ket{+} = \frac{1}{\sqrt{2}}(\ket{0} + \ket{1})$ は定義~\ref{def:state} の正規化条件~\eqref{eq:qubit} を満たす（図~\ref{fig:bloch}）。
+\end{example}
+
+\begin{figure}
+  \centering
+  \input{figures/bloch-sphere}
+  \caption{$1$ 量子ビット純粋状態のブロッホ球表現。状態ベクトル $\ket{\psi}$ を \texttt{Cobalt}、先端の点を \texttt{Gold} 印章で表している。}
+  \label{fig:bloch}
+\end{figure}
+
+\subsubsection{内積と測定}
+
+\begin{proposition}[標準基底での測定確率]\label{prop:born}
+状態 $\ket{\psi}$ を標準基底で測定したとき、結果 $0$ を得る確率は $|\alpha|^2$ である。
+\end{proposition}
+
+\begin{proof}
+Born の規則と標準基底の正規直交性より、求める確率は
+\[
+  \bigl|\braket{0}{\psi}\bigr|^2 = |\alpha|^2
+\]
+である。
+\end{proof}
+
+\section{ユニタリ発展と補助環境}
+
+\begin{lemma}[ノルムの保存]\label{lem:unitary}
+任意のユニタリ作用素 $U \in \End(\calH)$ に対して、$\norm{U\ket{\psi}} = \norm{\ket{\psi}}$ が成り立つ。
+\end{lemma}
+
+\begin{theorem}[確率保存]\label{thm:prob}
+閉じた量子系の時間発展がユニタリ作用素 $U$ で与えられるとき、全測定結果にわたる確率の和は常に $1$ に保たれる。
+\end{theorem}
+
+\begin{corollary}[直交性の保存]\label{cor:ortho}
+直交する $2$ 状態 $\ket{\psi}, \ket{\phi} \in \calH$ に同一のユニタリ作用素 $U$ を作用させても、$\braket{U\psi}{U\phi} = 0$ が保たれる。
+特に $\Ker(U) = \{0\}$ かつ $\Img(U) = \calH$ である。
+\end{corollary}
+
+\begin{remark}[グローバル位相]
+絶対値 $1$ の複素数 $e^{i\theta}$ を掛けた状態 $e^{i\theta}\ket{\psi}$ は、すべての測定確率において $\ket{\psi}$ と区別できない。
+\end{remark}
+
+\begin{notebox}[組版の確認ポイント]
+定義~\ref{def:state}・命題~\ref{prop:born}・定理~\ref{thm:prob} はチップ、補題~\ref{lem:unitary}・系~\ref{cor:ortho} は \texttt{Deep Jade} 下線、例・注意は装飾なしラベルで表示される。
+数式参照~\eqref{eq:qubit} や相互参照には \texttt{notestyleCobalt} が使われる。
+\end{notebox}
 
 \bibliographystyle{junsrt}
 \bibliography{references}
