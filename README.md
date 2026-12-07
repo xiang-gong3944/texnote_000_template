@@ -78,6 +78,8 @@ uplatex + dvipdfmx
 - dvipdfmx
 - upbibtex
 
+文書クラスは `jlreq` です。和文には原ノ味フォント（`haranoaji` と `pxchfon`）、欧文と数式には `jlreq` 既定の Latin Modern（Computer Modern 系）を使います。
+
 推奨する構成は次のとおりです。
 
 ```text
@@ -121,7 +123,10 @@ Toric Code.png
 - 日付
 - 本文
 - 文書固有のマクロ
+- 数式記法、リンク、引用に使うパッケージと設定
 - 参考文献の呼び出し
+
+公開ページのタイトルと概要は、`main.tex` の `\title` と `abstract` から生成します。公開ページに載せる数式には、KaTeX が扱える記法を使ってください。
 
 `notestyle.sty` には、再利用する設定を書きます。
 
@@ -137,6 +142,45 @@ Toric Code.png
 複数のノート用リポジトリで再利用するものは notestyle.sty に置く。
 現在のノートだけに属するものは main.tex に残す。
 ```
+
+## デザイン方針（Editorial Neobrutalism）
+
+`notestyle.sty` と `pages/` の見た目は、`xiang-gong3944.github.io` と同じ **Editorial Neobrutalism** をベースにしています。グラデーションやぼかし影を使わず、均一な実線・面・ハードオフセット影で構造を明快に示しつつ、研究ノートとしての読みやすさを優先しています。
+
+### カラーパレット
+
+| カラー名 | HEX | `notestyle.sty` での色名 | 主な用途 |
+| :--- | :--- | :--- | :--- |
+| Porcelain | `#F4F5F0` | `notestylePorcelain` | カード・チップ・`notebox` 本文の背景 |
+| Ink | `#202629` | `notestyleInk` | 文字色、枠線、主役のハード影 |
+| Mist Jade | `#C8D9C1` | `notestyleMistJade` | `\section` 見出し帯、`notebox` ヘッダ帯 |
+| Deep Jade | `#657A68` | `notestyleDeepJade` | `\subsection`・補題・系の左縦線、`\subsubsection`・例・注意の下線、日付などの補助情報 |
+| Cobalt | `#356FA8` | `notestyleCobalt` | ハイパーリンク、参照、図表の主系列 |
+| Ritual Gold | `#D7BC35` | `notestyleGold` | タイトル・`notebox` の印章、証明末尾の QED 記号（必ず `Ink` 枠つき・小面積で使用） |
+
+- 可読性を保つため、見出しや定理ラベルの文字色は `Ink` に統一し、`Deep Jade` や `Ritual Gold` は枠・線・印などの構造アクセントとして使います。
+- 図表や Web のホバー塗りなど淡い青が欲しい場合は、`github.io` と同じ **Frost Blue (`#A9D5E3`)** を補助色として使えます。
+
+### 見出しと定理環境の階層
+
+見出しと定理系環境は、共通の 3 段階（**箱＋影 → 左縦線 → 下線**）で強弱を揃えています。
+
+| 強さ | 見出し | 定理系環境 | 表現 |
+| :--- | :--- | :--- | :--- |
+| 主役 | `\section` | 定義・定理・命題 | 枠＋ハード影（帯 / チップ） |
+| 補助的なまとまり | `\subsection` | 補題・系 | `Deep Jade` の左縦線（補題・系は環境ブロック全体） |
+| 軽い見出し・補足 | `\subsubsection` | 例・注意 | `Deep Jade` の下線 |
+
+- `proof` 環境は `Ink` のゴシック見出しと、`Ink` 枠つき `Ritual Gold` の QED 記号で静かに区切ります。
+
+### 図表を作るときの目安
+
+`figures/` に置く図や TikZ 図・グラフも、同じパレットと線のルールに揃えるとノート全体の統一感が出ます。
+
+- **骨格・文字・軸**: `Ink`（`#202629`）を使い、補助線・グリッド・注釈線には `Deep Jade`（`#657A68`）を使う。
+- **面・塗り**: 領域の塗りには `Porcelain`（`#F4F5F0`）や `Mist Jade`（`#C8D9C1`）、データ系列や強調線には `Cobalt`（`#356FA8`）と `Frost Blue`（`#A9D5E3`）を基本にする。
+- **強調点**: 特に目立たせたい点や印だけ、`Ink` 枠つきの `Ritual Gold`（`#D7BC35`）を小さく使う（白地の上に黄色単色の線や文字は置かない）。
+- **仕上げ**: グラデーションやぼかし影は避け、均一な実線とシャープな輪郭でまとめる。TikZ を使う場合は `notestyle.sty` で定義済みの色名（`notestyleInk` など）をそのまま参照できます。
 
 ## PDF の扱い
 

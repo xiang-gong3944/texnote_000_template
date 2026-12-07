@@ -1,60 +1,93 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{notestyle}
 
+\@ifclassloaded{jlreq}{%
+  \RequirePackage[haranoaji]{pxchfon}%
+}{}
+
 % Math
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{amsthm}
 \RequirePackage{mathtools}
 \RequirePackage{bm}
-\RequirePackage{braket}
-
-% Physics
-\RequirePackage{physics}
 
 % Figures and colors
 \RequirePackage[dvipdfmx]{graphicx}
 \RequirePackage{xcolor}
 
+% Palette from xiang-gong3944.github.io/style.css
+\definecolor{notestylePorcelain}{HTML}{F4F5F0}
+\definecolor{notestyleInk}{HTML}{202629}
+\definecolor{notestyleMistJade}{HTML}{C8D9C1}
+\definecolor{notestyleDeepJade}{HTML}{657A68}
+\definecolor{notestyleCobalt}{HTML}{356FA8}
+\definecolor{notestyleGold}{HTML}{D7BC35}
+
 % Boxes
-\RequirePackage[most]{tcolorbox}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
 
-% Links
-\RequirePackage[
-  dvipdfmx,
-  colorlinks=true,
-  linkcolor=blue,
-  citecolor=blue,
-  urlcolor=blue
-]{hyperref}
-\RequirePackage{pxjahyper}
-
-% Citations
-\RequirePackage{cite}
-
-% Theorem environments
-\theoremstyle{definition}
-\newtheorem{definition}{定義}[section]
-\newtheorem{example}[definition]{例}
-\newtheorem{remark}[definition]{注意}
-
-\theoremstyle{plain}
-\newtheorem{theorem}[definition]{定理}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{corollary}[definition]{系}
-
-% Note box
+% Shared frames and shadows
 \tcbset{
-  note-box/.style={
+  notestyle-card/.style={
     enhanced,
+    colback=notestylePorcelain,
+    colframe=notestyleInk,
+    colupper=notestyleInk,
+    boxrule=0.65pt,
+    sharp corners
+  },
+  notestyle-shadow/.style={
+    shadow={1.35mm}{#1}{0mm}{notestyleInk}
+  },
+  notestyle-shadow/.default=-1.35mm,
+  notestyle-chip/.style={
+    notestyle-card,
+    on line,
+    boxrule=0.55pt,
+    boxsep=0pt,
+    left=1.6mm,
+    right=1.6mm,
+    top=0.6mm,
+    bottom=0.6mm,
+    shadow={0.55mm}{-0.55mm}{0mm}{notestyleInk}
+  },
+  notestyle-theorem-bar/.style={
+    enhanced,
+    blanker,
     breakable,
-    colback=black!2,
-    colframe=black!35,
-    coltitle=black,
-    fonttitle=\bfseries,
-    boxrule=0.5pt,
-    arc=1mm,
+    colupper=notestyleInk,
+    borderline west={2.0pt}{0pt}{notestyleDeepJade},
+    left=3mm,
+    right=0pt,
+    top=0.8mm,
+    bottom=0.8mm,
+    before skip=0.65\baselineskip,
+    after skip=0.65\baselineskip
+  },
+  notestyle-label-underline/.style={
+    enhanced,
+    blanker,
+    on line,
+    colupper=notestyleInk,
+    borderline south={0.65pt}{0pt}{notestyleDeepJade},
+    boxsep=0pt,
+    left=0pt,
+    right=0.4mm,
+    top=0pt,
+    bottom=0.55mm
+  },
+  note-box/.style={
+    notestyle-card,
+    notestyle-shadow,
+    breakable,
+    extras first and middle={no shadow, notestyle-shadow=0mm},
+    colbacktitle=notestyleMistJade,
+    coltitle=notestyleInk,
+    fonttitle=\sffamily\gtfamily\bfseries,
+    before title={\notestyle@sealprefix},
+    titlerule=0.65pt,
     boxsep=1.2mm,
     left=1.6mm,
     right=1.6mm,
@@ -63,10 +96,206 @@
   }
 }
 
+\newcommand{\notestyle@sealprefix}{%
+  \hangindent=.85em\relax
+  \makebox[.85em][l]{%
+    \raisebox{.16em}{%
+      \setlength{\fboxsep}{0pt}%
+      \setlength{\fboxrule}{0.65pt}%
+      \fcolorbox{notestyleInk}{notestyleGold}{\rule{0pt}{.32em}\kern.32em}%
+    }%
+  }%
+}
+
 \newtcolorbox{notebox}[1][]{
   note-box,
   title={#1}
 }
+
+% Style theorem environments in 3 tiers matching headings (chip / left bar / underline).
+\newcommand{\notestyle@theoremchip}[3]{%
+  \tcbox[notestyle-chip]{\thmname{#1}\thmnumber{~#2}}%
+  \thmnote{\enspace(#3)}%
+}
+\newcommand{\notestyle@theoremunderline}[3]{%
+  \tcbox[notestyle-label-underline]{\thmname{#1}\thmnumber{~#2}}%
+  \thmnote{\enspace(#3)}%
+}
+
+\newtheoremstyle{notestyle-definition}
+  {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
+  {\notestyle@theoremchip{#1}{#2}{#3}}
+\newtheoremstyle{notestyle-plain}
+  {}{}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
+  {\notestyle@theoremchip{#1}{#2}{#3}}
+\newtheoremstyle{notestyle-bar}
+  {0pt}{0pt}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\enspace(#3)}}
+\newtheoremstyle{notestyle-underline}
+  {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
+  {\notestyle@theoremunderline{#1}{#2}{#3}}
+
+\theoremstyle{notestyle-definition}
+\newtheorem{definition}{定義}[section]
+
+\theoremstyle{notestyle-underline}
+\newtheorem{example}[definition]{例}
+\newtheorem{remark}[definition]{注意}
+
+\theoremstyle{notestyle-plain}
+\newtheorem{theorem}[definition]{定理}
+\newtheorem{proposition}[definition]{命題}
+
+\theoremstyle{notestyle-bar}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\tcolorboxenvironment{lemma}{notestyle-theorem-bar}
+\tcolorboxenvironment{corollary}{notestyle-theorem-bar}
+
+% Style proof heading in Ink and QED symbol as a tiny Ink-framed Gold seal.
+\renewcommand{\proofname}{証明}
+\renewcommand{\qedsymbol}{%
+  \begingroup
+    \setlength{\fboxsep}{0pt}%
+    \setlength{\fboxrule}{0.65pt}%
+    \fcolorbox{notestyleInk}{notestyleGold}{\rule{0pt}{.48em}\kern.48em}%
+  \endgroup
+}
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \sffamily\gtfamily\bfseries\color{notestyleInk}%
+    #1\hspace{.65em}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+
+% Keep the default style used by subsequent \newtheorem declarations.
+\theoremstyle{plain}
+
+% Title card; the class still handles \maketitle and its footnotes.
+\newcommand{\notestyle@titlecard}{%
+  \let\footnote\thanks
+  \begin{tcolorbox}[
+    notestyle-card,
+    notestyle-shadow,
+    left=3mm, right=3mm, top=2.5mm, bottom=2.5mm,
+    after skip=1.5em
+  ]
+    {\LARGE\sffamily\gtfamily\bfseries\raggedright
+      \notestyle@sealprefix\@title\par
+    }
+    \ifx\@author\@empty\else
+      \smallskip
+      {\lineskip .5em
+        \begin{tabular}[t]{@{}c@{}}\@author\end{tabular}\par
+      }
+    \fi
+    \ifx\@date\@empty\else
+      \smallskip
+      {\small\color{notestyleDeepJade}\@date\par}
+    \fi
+  \end{tcolorbox}%
+}
+
+\newcommand{\notestyle@sectionband}[1]{%
+  % Keep numbered-section link destinations above the heading.
+  \raisebox{\dimexpr1ex-\height\relax}{%
+    \tcbox[
+      notestyle-card, notestyle-shadow, capture=minipage, nobeforeafter,
+      colback=notestyleMistJade, width=\linewidth,
+      left=2.5mm, right=2.5mm, top=1mm, bottom=1mm
+    ]{\raggedright\noindent#1}%
+  }%
+}
+
+\newcommand{\notestyle@subsectionbar}[1]{%
+  \raisebox{\dimexpr1ex-\height\relax}{%
+    \tcbox[
+      enhanced, blanker, capture=minipage, nobeforeafter,
+      width=\linewidth,
+      colupper=notestyleInk,
+      borderline west={2.6pt}{0pt}{notestyleDeepJade},
+      left=2.8mm, right=0pt, top=0.35mm, bottom=0.35mm
+    ]{\raggedright\noindent#1}%
+  }%
+}
+
+\newcommand{\notestyle@subsubsectionrule}[1]{%
+  \raisebox{\dimexpr1ex-\height\relax}{%
+    \tcbox[
+      enhanced, blanker, nobeforeafter,
+      width=\linewidth, tcbox width=auto limited,
+      colupper=notestyleInk,
+      borderline south={0.65pt}{0pt}{notestyleDeepJade},
+      left=0pt, right=0.6mm, top=0pt, bottom=0.65mm
+    ]{\raggedright\noindent#1}%
+  }%
+}
+
+\@ifclassloaded{jlreq}{%
+  \if@tate\else
+    \ModifyHeading{section}{%
+      font={\large\sffamily\gtfamily\bfseries},
+      after_label_space=.8\zw,
+      second_heading_text_indent=0pt,
+      subtitle_indent=0pt,
+      before_space=.8\baselineskip,
+      after_space=.55\baselineskip,
+      format={\notestyle@sectionband{#1#2#3}}%
+    }%
+    \ModifyHeading{subsection}{%
+      font={\normalsize\sffamily\gtfamily\bfseries},
+      before_space=.65\baselineskip,
+      after_space=.42\baselineskip,
+      after_label_space=.6\zw,
+      second_heading_text_indent=0pt,
+      subtitle_indent=0pt,
+      format={\notestyle@subsectionbar{#1#2#3}}%
+    }%
+    \ModifyHeading{subsubsection}{%
+      font={\small\sffamily\gtfamily\bfseries},
+      before_space=.5\baselineskip,
+      after_space=.38\baselineskip,
+      after_label_space=.6\zw,
+      second_heading_text_indent=0pt,
+      subtitle_indent=0pt,
+      format={\notestyle@subsubsectionrule{#1#2#3}}%
+    }%
+    \if@twocolumn\else
+      \if@titlepage\else
+        \renewcommand{\@maketitle}{%
+          \notestyle@titlecard
+          \ifvoid\jlreq@abstractbox\else\unvbox\jlreq@abstractbox\fi
+        }%
+      \fi
+    \fi
+  \fi
+}{}
+
+% Retain the styled title and section commands for notes still using jsarticle.
+\@ifclassloaded{jsarticle}{%
+  \if@twocolumn\else
+    \if@slide\else
+      \if@titlepage\else
+        \renewcommand{\@maketitle}{%
+          \notestyle@titlecard
+          \ifvoid\@abstractbox\else
+            \centerline{\box\@abstractbox}\vskip1.5em
+          \fi
+        }%
+      \fi
+      \renewcommand{\section}{%
+        \@startsection{section}{1}{\z@}%
+          {\Cvs \@plus.5\Cdp \@minus.2\Cdp}%
+          {.5\Cvs \@plus.3\Cdp}%
+          {\normalfont\large\headfont\bfseries\notestyle@sectionband}%
+      }%
+    \fi
+  \fi
+}{}
 
 % Common operators
 \DeclareMathOperator{\Ker}{Ker}
