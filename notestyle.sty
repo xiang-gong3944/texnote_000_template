@@ -145,7 +145,7 @@
   \fi
 \fi
 
-% Style theorem environments in 3 tiers (chip / underline / plain).
+% Style theorem environments in 3 tiers (chip / underline / bold label).
 \newcommand{\notestyle@theoremchip}[3]{%
   \tcbox[notestyle-chip]{\thmname{#1}\thmnumber{~#2}}%
   \thmnote{\enspace(#3)}%
@@ -164,6 +164,9 @@
 \newtheoremstyle{notestyle-underline}
   {}{}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
   {\notestyle@theoremunderline{#1}{#2}{#3}}
+\newtheoremstyle{notestyle-example}
+  {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
+  {\notestyle@theoremunderline{#1}{#2}{#3}}
 \newtheoremstyle{notestyle-note}
   {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
   {\thmname{#1}\thmnumber{~#2}\thmnote{\enspace(#3)}}
@@ -171,8 +174,10 @@
 \theoremstyle{notestyle-definition}
 \newtheorem{definition}{定義}[section]
 
-\theoremstyle{notestyle-note}
+\theoremstyle{notestyle-example}
 \newtheorem{example}[definition]{例}
+
+\theoremstyle{notestyle-note}
 \newtheorem{remark}[definition]{注意}
 
 \theoremstyle{notestyle-plain}

@@ -35,7 +35,7 @@
 
 \section{導入と記法}
 
-本テンプレートでは、見出しを「帯 → 左縦線 → 下線」、定理系環境を「チップ → 下線 → 装飾なし」の 3 段階で整理している。
+本テンプレートでは、見出しを「帯 → 左縦線 → 下線」、定理系環境を「枠付きラベル → 下線付きラベル → 太字ラベル」の 3 段階で整理している。
 ここでは有限次元複素ヒルベルト空間 $\calH \cong \mathbb{C}^2$ を例に、各環境の見え方を示す（量子情報の標準的な記法については文献~\cite{nielsen2010,shimizu2004} などを参照）。
 
 \subsection{状態ベクトルと基本環境}
@@ -49,7 +49,7 @@
 と表せる。
 \end{definition}
 
-\begin{example}[重ね合わせ状態]
+\begin{example}[重ね合わせ状態]\label{ex:superposition}
 標準基底の等重み重ね合わせ $\ket{+} = \frac{1}{\sqrt{2}}(\ket{0} + \ket{1})$ は定義~\ref{def:state} の正規化条件~\eqref{eq:qubit} を満たす（図~\ref{fig:bloch}）。
 \end{example}
 
@@ -94,7 +94,8 @@ Born の規則と標準基底の正規直交性より、求める確率は
 \end{remark}
 
 \begin{notebox}[組版の確認ポイント]
-定義~\ref{def:state}・命題~\ref{prop:born}・定理~\ref{thm:prob} はチップ、補題~\ref{lem:unitary}・系~\ref{cor:ortho} は \texttt{Deep Jade} 下線、例・注意は装飾なしラベルで表示される。
+定義~\ref{def:state}・命題~\ref{prop:born}・定理~\ref{thm:prob} は枠付きラベル、補題~\ref{lem:unitary}・系~\ref{cor:ortho}・例~\ref{ex:superposition} は \texttt{Deep Jade} の下線付きラベル、注意は太字ラベルで表示される。
+例の本文には通常の立体を用いる。
 数式参照~\eqref{eq:qubit} や相互参照には \texttt{notestyleCobalt} が使われる。
 \end{notebox}
 
