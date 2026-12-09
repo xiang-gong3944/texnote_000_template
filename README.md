@@ -2,217 +2,50 @@
 
 小規模から中規模の研究ノートを書くための、日本語 LaTeX ノート用テンプレートです。
 
-このテンプレートは、リポジトリをシンプルで移植しやすい形に保ち、`texnote_001_foundations` や `texnote_002_codes_and_models` のような新しいノート用リポジトリへ簡単に派生できるように設計しています。
+## ノートを書く
 
-## 基本方針
+1. `main.tex` のタイトル、著者、日付、概要、本文を置き換えます。
+2. 図は `figures/` に置き、文献情報は `references.bib` に追加します。
+3. 複数のノートで共通に使う組版設定は `notestyle.sty` にまとめます。
 
-- 最初は本文を `main.tex` に直接書く。
-- 再利用する LaTeX 設定は `notestyle.sty` にまとめる。
-- PDF は `latexmk main.tex` でビルドする。
-- 既定のコンパイル経路は `uplatex + dvipdfmx` とする。
-- 生成された PDF や補助ファイルは、原則として main ブランチにコミットしない。
-- PDF のビルドと GitHub Pages への公開は GitHub Actions に任せる。
+定理と補足ボックスは `\begin{theorem}[定理名]` と `\begin{notebox}[補足]` で書けます。[組版サンプル](main.tex)
 
-## リポジトリ名の規則
+追加ファイルの名前には、移植性のため半角の小文字・数字・ハイフンを推奨します。
 
-このテンプレートから派生したノート用リポジトリには、次の形式を使います。
+## PDF を作る
 
-```text
-texnote_<3桁の番号>_<短い名前>
-```
-
-例:
-
-```text
-texnote_000_template
-texnote_001_foundations
-texnote_002_codes_and_models
-texnote_003_topology_and_phases
-texnote_004_algorithms_for_physics
-```
-
-番号は安定した識別子として扱います。短い名前は人間が読みやすくするための説明であり、ノートの成長にともなって多少実態とずれても構いません。
-
-## ディレクトリ構成
-
-```text
-texnote_000_template/
-├── README.md
-├── LICENSE.md
-├── .gitignore
-├── .gitattributes
-├── .latexmkrc
-├── main.tex
-├── notestyle.sty
-├── references.bib
-├── figures/
-│   ├── .gitkeep
-│   └── bloch-sphere.tex
-├── pages/
-│   ├── build.py
-│   ├── index.html
-│   ├── math.js
-│   └── style.css
-└── .github/
-    └── workflows/
-        └── pages.yml
-```
-
-## ビルドと公開
-
-### ローカルで PDF を生成する
-
-次を実行します。
+`latexmk`、`uplatex`、`dvipdfmx`、`upbibtex` を含む TeX Live または MacTeX が必要です。文書クラスには `jlreq`、和文フォントには原ノ味（`haranoaji` と `pxchfon`）を使います。
 
 ```bash
 latexmk main.tex
 ```
 
-ビルド設定は `.latexmkrc` に定義されています。`uplatex + dvipdfmx` でコンパイルし、PDF は `out/main.pdf` に出力します。生成された PDF や補助ファイルは、原則として main ブランチにコミットしません。
+ビルド設定は `.latexmkrc` にあり、生成された PDF は `out/main.pdf` に出力されます。
 
-### GitHub Pages で公開する
+## GitHub Pages で公開する
 
-このリポジトリでは、PDF とその案内ページを GitHub Pages で公開しています。`.github/workflows/pages.yml` は main ブランチへの push または手動実行で起動し、次の処理を行います。
+初回は Settings → Pages の Source で **GitHub Actions** を選びます。`main` に push すると、PDF と案内ページが公開されます。公開 URL は Actions のデプロイ結果で確認できます。[公開ワークフロー](.github/workflows/pages.yml)
 
-1. `main.tex` をコンパイルして `out/main.pdf` を生成する。
-2. `pages/build.py` で公開用の `public/` を生成する。
-3. `public/` を GitHub Pages にデプロイする。
+案内ページには、`main.tex` の `\title` と `abstract` から取り出したタイトル・概要、および PDF を開くリンクを載せます。タイトルや概要の数式には KaTeX が扱える記法を使ってください。
 
-案内ページには、`main.tex` の `\title` と `abstract` から取り出したタイトル・概要、および PDF を開くリンクを載せます。タイトルや概要の数式は KaTeX で表示するため、KaTeX が扱える記法を使ってください。本文は PDF で配布します。
+## 図表の配色
 
-新しいリポジトリでは、Settings → Pages の Source に **GitHub Actions** を選んでください。公開 URL と実行結果は Actions のデプロイ結果から確認できます。
+輪郭、補助線、データ系列の色をそろえると、異なる図でも読み方が一貫します。
 
-## 必要なもの
+| 色 | HEX | TikZ の色名 | 図表での用途 |
+| --- | --- | --- | --- |
+| Ink | `#202629` | `notestyleInk` | 輪郭・文字・軸、強調点の枠 |
+| Deep Jade | `#657A68` | `notestyleDeepJade` | 補助線・グリッド・注釈線 |
+| Porcelain | `#F4F5F0` | `notestylePorcelain` | 領域の背景・淡い塗り |
+| Mist Jade | `#C8D9C1` | `notestyleMistJade` | 領域の塗り分け |
+| Cobalt | `#356FA8` | `notestyleCobalt` | 主系列・強調線 |
+| Frost Blue | `#A9D5E3` | 必要に応じて定義 | 補助系列・淡い青の塗り |
+| Ritual Gold | `#D7BC35` | `notestyleGold` | 注目させたい点や印 |
 
-次のツールを含む TeX ディストリビューションをインストールしてください。
+Ritual Gold は Ink の枠で囲んだ小さな点や印に使います。白地の線や文字には Ink や Cobalt を使います。
 
-- TeX Live または MacTeX
-- latexmk
-- uplatex
-- dvipdfmx
-- upbibtex
-
-文書クラスは `jlreq` です。和文には原ノ味フォント（`haranoaji` と `pxchfon`）、欧文と数式には `jlreq` 既定の Latin Modern（Computer Modern 系）を使います。
-
-推奨する構成は次のとおりです。
-
-```text
-Windows: TeX Live
-macOS: MacTeX
-GitHub Actions: TeX Live ベースの action/container
-```
-
-## ファイル名の規則
-
-Windows、macOS、Linux ベースの GitHub Actions のあいだで移植性を保つため、ファイル名には次の文字を使うことを推奨します。
-
-- 小文字の英字
-- 数字
-- ハイフン
-- ASCII 文字のみ
-
-よい例:
-
-```text
-main.tex
-references.bib
-toric-code-lattice.pdf
-logical-operator-example.png
-```
-
-避ける例:
-
-```text
-第1節.tex
-Toric Code.png
-図1_トーリックコード.PNG
-```
-
-## LaTeX スタイルの方針
-
-`main.tex` には、文書ごとに固有の内容を書きます。
-
-- タイトル
-- 著者
-- 日付
-- 本文
-- 文書固有のマクロ
-- 数式記法、リンク、引用に使うパッケージと設定
-- 参考文献の呼び出し
-
-`notestyle.sty` には、再利用する設定を書きます。
-
-- 共通パッケージ
-- 定理環境
-- ボックス環境
-- 共通の数学演算子
-- 共有する見た目の設定
-
-目安としては、次のように考えると便利です。
-
-```text
-複数のノート用リポジトリで再利用するものは notestyle.sty に置く。
-現在のノートだけに属するものは main.tex に残す。
-```
-
-## カラーパレットと表示仕様
-
-### カラーパレット
-
-| カラー名 | HEX | `notestyle.sty` での色名 | 主な用途 |
-| :--- | :--- | :--- | :--- |
-| Porcelain | `#F4F5F0` | `notestylePorcelain` | カード・チップ・`notebox` 本文の背景 |
-| Ink | `#202629` | `notestyleInk` | 文字色、枠線、主役のハード影 |
-| Mist Jade | `#C8D9C1` | `notestyleMistJade` | `\section` 見出し帯、`notebox` ヘッダ帯 |
-| Deep Jade | `#657A68` | `notestyleDeepJade` | `\subsection` の左縦線、`\subsubsection`・補題・系・例の下線、罫線や日付などの補助情報 |
-| Cobalt | `#356FA8` | `notestyleCobalt` | ハイパーリンク、参照、図表の主系列 |
-| Ritual Gold | `#D7BC35` | `notestyleGold` | タイトル・`notebox` の印章、証明末尾の QED 記号（必ず `Ink` 枠つき・小面積で使用） |
-
-- 可読性を保つため、見出しや定理ラベルの文字色は `Ink` に統一し、`Deep Jade` や `Ritual Gold` は枠・線・印などの構造アクセントとして使います。
-- 図表や Web のホバー塗りなどには、淡い青の **Frost Blue (`#A9D5E3`)** を補助色として使えます。
-
-### 見出しと定理環境の階層
-
-見出しは「**帯 → 左縦線 → 下線**」、定理系環境は「**枠付きラベル → 下線付きラベル → 太字ラベル**」の 3 段階で強弱を付けています。
-
-| 強さ | 見出し | 定理系環境 |
-| :--- | :--- | :--- |
-| 主役 | `\section`（`Mist Jade` 帯＋`Ink` 枠・影） | 定義・定理・命題（`Porcelain` チップ＋`Ink` 枠・影） |
-| 補助的なまとまり | `\subsection`（`Deep Jade` 左縦線） | 補題・系・例（`Deep Jade` 下線） |
-| 軽い見出し・補足 | `\subsubsection`（`Deep Jade` 下線） | 注意（装飾なし、`Ink` ゴシック太字） |
-
-- 例の本文には通常の書体（立体）を使います。
-- `proof` 環境は `Ink` 枠＋`Deep Jade` ハード影のチップと、`Ink` 枠つき `Ritual Gold` の QED 記号で区切ります。
-- `abstract` 環境は背景なし・上下の `Deep Jade` 罫線（影なし）で表示します。
-- `figure`・`table` 環境は上下を `Deep Jade` 罫線で区切り、キャプションの「図 1」「表 1」ラベルを `Ink` 枠＋`Deep Jade` 影のチップで表示します。
-
-### 図表を作るときの目安
-
-`figures/` に置く図や TikZ 図・グラフも、同じパレットと線のルールに揃えるとノート全体の統一感が出ます。
-
-- **骨格・文字・軸**: `Ink`（`#202629`）を使い、補助線・グリッド・注釈線には `Deep Jade`（`#657A68`）を使う。
-- **面・塗り**: 領域の塗りには `Porcelain`（`#F4F5F0`）や `Mist Jade`（`#C8D9C1`）、データ系列や強調線には `Cobalt`（`#356FA8`）と `Frost Blue`（`#A9D5E3`）を基本にする。
-- **強調点**: 特に目立たせたい点や印だけ、`Ink` 枠つきの `Ritual Gold`（`#D7BC35`）を小さく使う（白地の上に黄色単色の線や文字は置かない）。
-- **TikZ の色指定**: `notestyle.sty` で定義済みの色名（`notestyleInk` など）をそのまま参照できます。
-
-## このテンプレートから新しいリポジトリを作った後に行うこと
-
-1. `texnote_<番号>_<名前>` の規則に従ってリポジトリ名を変更する。
-2. `main.tex` のタイトル、著者、日付を編集する。
-3. `main.tex` の概要と本文を置き換える。
-4. 図を `figures/` に追加する。
-5. 文献情報を `references.bib` に追加する。
-6. ローカルで `latexmk main.tex` を実行し、`out/main.pdf` を確認する。
-7. Settings → Pages の Source を **GitHub Actions** に設定する。
-8. main ブランチに push し、Actions の成功、公開ページのタイトル・概要、リンク先の PDF を確認する。
+`notestyle.sty` の色名は TikZ でそのまま使えます。たとえばブロッホ球では、輪郭に Ink、補助線に Deep Jade、状態ベクトルに Cobalt、先端の点に Ink で縁取った Ritual Gold を使っています。[TikZ の作例](figures/bloch-sphere.tex)
 
 ## ライセンス
 
-このテンプレートは MIT License で配布することを想定しています。
-
-派生したノート用リポジトリでは、目的に応じてライセンスを選んでください。
-
-- MIT License: 再利用可能なテンプレートやコードに近い内容に適しています。
-- CC BY 4.0: 公開して共有する文章に適しています。
-- CC BY-SA 4.0: 継承ライセンスを求める文章に適しています。
-- ライセンスなし: 既定では all rights reserved になります。公開再利用を想定する場合は非推奨です。
+[MIT License](LICENSE.md)

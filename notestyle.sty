@@ -145,28 +145,26 @@
   \fi
 \fi
 
-% Style theorem environments in 3 tiers (chip / underline / bold label).
-\newcommand{\notestyle@theoremchip}[3]{%
-  \tcbox[notestyle-chip]{\thmname{#1}\thmnumber{~#2}}%
-  \thmnote{\enspace(#3)}%
-}
-\newcommand{\notestyle@theoremunderline}[3]{%
-  \tcbox[notestyle-label-underline]{\thmname{#1}\thmnumber{~#2}}%
-  \thmnote{\enspace(#3)}%
+% Box the theorem name and number, with the optional title beside the box.
+\newcommand{\notestyle@theoremhead}[4]{%
+  \tcbox[#1]{\thmname{#2}\thmnumber{~#3}}%
+  \thmnote{\enspace(#4)}%
 }
 
 \newtheoremstyle{notestyle-definition}
   {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
-  {\notestyle@theoremchip{#1}{#2}{#3}}
+  {\notestyle@theoremhead{notestyle-chip}{#1}{#2}{#3}}
 \newtheoremstyle{notestyle-plain}
   {}{}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
-  {\notestyle@theoremchip{#1}{#2}{#3}}
-\newtheoremstyle{notestyle-underline}
-  {}{}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
-  {\notestyle@theoremunderline{#1}{#2}{#3}}
+  {\notestyle@theoremhead{notestyle-chip}{#1}{#2}{#3}}
 \newtheoremstyle{notestyle-example}
   {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
-  {\notestyle@theoremunderline{#1}{#2}{#3}}
+  {\notestyle@theoremhead{notestyle-chip}{#1}{#2}{#3}}
+
+% Legacy styles available to custom theorem environments.
+\newtheoremstyle{notestyle-underline}
+  {}{}{\itshape}{}{\sffamily\gtfamily\bfseries}{}{.65em}
+  {\notestyle@theoremhead{notestyle-label-underline}{#1}{#2}{#3}}
 \newtheoremstyle{notestyle-note}
   {}{}{\normalfont}{}{\sffamily\gtfamily\bfseries}{}{.65em}
   {\thmname{#1}\thmnumber{~#2}\thmnote{\enspace(#3)}}
@@ -176,15 +174,11 @@
 
 \theoremstyle{notestyle-example}
 \newtheorem{example}[definition]{例}
-
-\theoremstyle{notestyle-note}
 \newtheorem{remark}[definition]{注意}
 
 \theoremstyle{notestyle-plain}
 \newtheorem{theorem}[definition]{定理}
 \newtheorem{proposition}[definition]{命題}
-
-\theoremstyle{notestyle-underline}
 \newtheorem{lemma}[definition]{補題}
 \newtheorem{corollary}[definition]{系}
 
@@ -323,7 +317,7 @@
 }
 \let\notestyle@origfigure\figure
 \let\notestyle@origendfigure\endfigure
-\renewenvironment{figure}[1][tbp]{%
+\renewenvironment{figure}[1][tp]{%
   \notestyle@origfigure[#1]%
   \notestyle@floatrule\vspace{3mm}%
 }{%
@@ -332,7 +326,7 @@
 }
 \let\notestyle@origtable\table
 \let\notestyle@origendtable\endtable
-\renewenvironment{table}[1][tbp]{%
+\renewenvironment{table}[1][tp]{%
   \notestyle@origtable[#1]%
   \notestyle@floatrule\vspace{3mm}%
 }{%
