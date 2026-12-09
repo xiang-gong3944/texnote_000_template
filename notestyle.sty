@@ -125,6 +125,42 @@
   title={#1}
 }
 
+% Box the contents while retaining the class's entry formatting.
+\newcommand{\notestyle@tocbox}{%
+  \@mkboth{\contentsname}{\contentsname}%
+  \begin{notebox}[\contentsname]
+    \@starttoc{toc}%
+  \end{notebox}%
+}
+
+\ExplSyntaxOn
+\@ifclassloaded{jlreq}{
+  \if@tate\else
+    % Keep custom headings and the chapter heading used by book and report.
+    \patchcmd{\tableofcontents}
+      {
+        \prop_item:Nn \g__jlreq_tableofcontents_prop {heading}
+        \@mkboth{\contentsname}{\contentsname}
+        \@starttoc{toc}
+      }
+      {
+        \prop_get:NnN \g__jlreq_tableofcontents_prop {heading} \l_tmpa_tl
+        \tl_if_eq:NnTF \l_tmpa_tl {\section*{\contentsname}}
+          {\notestyle@tocbox}
+          {\l_tmpa_tl \@mkboth{\contentsname}{\contentsname} \@starttoc{toc}}
+      }
+      {}{\PackageWarningNoLine{notestyle}{Unable~to~style~the~jlreq~table~of~contents}}
+  \fi
+}{}
+\ExplSyntaxOff
+
+\@ifclassloaded{jsarticle}{%
+  \patchcmd{\tableofcontents}%
+    {\section*{\contentsname}\@mkboth{\contentsname}{\contentsname}\@starttoc{toc}}%
+    {\notestyle@tocbox}%
+    {}{\PackageWarningNoLine{notestyle}{Unable to style the jsarticle table of contents}}%
+}{}
+
 % Abstract block framed by top and bottom Deep Jade rules (no shadow).
 \if@twocolumn\else
   \if@titlepage\else
